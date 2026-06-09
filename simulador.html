@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Mata-Mata — Bolão Copa 2026</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <nav>
+    <a class="brand" href="index.html">⚽ Bolão 2026</a>
+    <a href="index.html">Início</a>
+    <a href="tabela.html">Tabela</a>
+    <a href="simulador.html" class="active">Simulador</a>
+    <a href="calculadora.html">Calculadora</a>
+    <span id="nav-user" style="color: white; font-size: 0.9rem; margin-left: auto;"></span>
+  </nav>
+
+  <div class="container">
+    <div class="page-title">🗂️ Simulador Mata-Mata</div>
+    <div class="page-subtitle">
+      Escolha os classificados dos grupos, monte o chaveamento das oitavas até a final e simule o campeão.
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="mostrarAba('grupos', this)">Grupos</button>
+      <button class="tab-btn" onclick="mostrarAba('bracket', this)">Chaveamento</button>
+      <button class="tab-btn" onclick="mostrarAba('classificados', this)">Classificados da Fase de Grupos</button>
+    </div>
+
+    <!-- ABA: GRUPOS -->
+    <div id="aba-grupos">
+      <div class="card" style="padding:16px">
+        <div class="card-title">Escolha os classificados por grupo</div>
+        <p style="font-size:0.88rem;color:var(--cinza-texto);margin-bottom:16px">
+          Marque quem você acha que ficará em 1º, 2º e 3º lugar em cada grupo. Essas escolhas ficam salvas no navegador.
+        </p>
+        <div class="selector-grid" id="selector-grid"></div>
+      </div>
+    </div>
+
+    <!-- ABA: BRACKET -->
+    <div id="aba-bracket" style="display:none">
+      <div class="actions-bar">
+        <button class="btn btn-verde" onclick="preencherComSelecionados()">✅ Usar classificados escolhidos</button>
+        <button class="btn btn-verde" onclick="preencherAleatorio()">🎲 Preencher Aleatoriamente</button>
+        <button class="btn btn-outline" onclick="limparBracket()">🗑️ Limpar Chave</button>
+      </div>
+
+      <div class="card" style="padding:16px">
+        <div class="bracket-wrapper">
+          <div id="bracket-container"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;font-size:0.85rem;color:var(--cinza-texto)">
+        💡 <strong>Como usar:</strong> na aba "Grupos", escolha os classificados. Depois clique em
+        <strong>Usar classificados escolhidos</strong> para montar a chave. No chaveamento, clique em um time para
+        avançá-lo.
+      </div>
+    </div>
+
+    <!-- ABA: CLASSIFICADOS -->
+    <div id="aba-classificados" style="display:none">
+      <div class="card">
+        <div class="card-title">Times Classificados da Fase de Grupos</div>
+        <p style="font-size:0.88rem;color:var(--cinza-texto);margin-bottom:16px">
+          Os classificados são calculados automaticamente com base nos resultados reais inseridos na
+          <a href="tabela.html" style="color:var(--verde)">Tabela de Grupos</a>.
+          Clique em <strong>+</strong> para adicionar um time ao chaveamento.
+        </p>
+        <div id="lista-classificados"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Bolão Copa do Mundo 2026
+  </footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/simulador.js"></script>
+  <script>
+    verificarAutenticacao();
+
+    function mostrarAba(aba, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.getElementById('aba-grupos').style.display = aba === 'grupos' ? '' : 'none';
+      document.getElementById('aba-bracket').style.display = aba === 'bracket' ? '' : 'none';
+      document.getElementById('aba-classificados').style.display = aba === 'classificados' ? '' : 'none';
+
+      if (aba === 'grupos') renderSelector();
+      if (aba === 'bracket') renderBracket();
+      if (aba === 'classificados') renderClassificadosLista();
+    }
+  </script>
+</body>
+
+</html>

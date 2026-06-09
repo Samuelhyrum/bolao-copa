@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Bolão Copa 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--verde) 0%, #1e5631 100%);
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: var(--verde);
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: var(--cinza-texto);
+            margin-bottom: 32px;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--cinza-escuro);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--cinza-borda);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.15s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--verde);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--verde);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .btn-login:hover {
+            background: #165d31;
+        }
+
+        .btn-login:disabled {
+            background: var(--cinza-borda);
+            cursor: not-allowed;
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--cinza-borda);
+        }
+
+        .toggle-form a {
+            color: var(--verde);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-form a:hover {
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            background: #fee;
+            color: #c00;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-msg {
+            background: #efe;
+            color: #080;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: var(--cinza-texto);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h1>⚽</h1>
+            <p>Bolão Copa 2026</p>
+
+            <!-- FORMULÁRIO DE LOGIN -->
+            <div id="form-login" class="form-section active">
+                <div class="error-msg" id="error-login"></div>
+                <div class="success-msg" id="success-login"></div>
+
+                <div class="form-group">
+                    <label for="login-nome">Nome de Usuário</label>
+                    <input type="text" id="login-nome" placeholder="Seu nome" />
+                </div>
+
+                <div class="form-group">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" placeholder="Sua senha" />
+                </div>
+
+                <button class="btn-login" onclick="fazerLogin()">Entrar</button>
+                <div class="loading" id="loading-login">Autenticando...</div>
+
+                <div class="toggle-form">
+                    Novo no bolão? <a onclick="trocarFormulario('cadastro')">Criar conta</a>
+                </div>
+            </div>
+
+            <!-- FORMULÁRIO DE CADASTRO -->
+            <div id="form-cadastro" class="form-section">
+                <div class="error-msg" id="error-cadastro"></div>
+                <div class="success-msg" id="success-cadastro"></div>
+
+                <div class="form-group">
+                    <label for="cadastro-nome">Nome de Usuário</label>
+                    <input type="text" id="cadastro-nome" placeholder="Escolha um nome" />
+                </div>
+
+                <div class="form-group">
+                    <label for="cadastro-senha">Senha</label>
+                    <input type="password" id="cadastro-senha" placeholder="Crie uma senha" />
+                </div>
+
+                <div class="form-group">
+                    <label for="cadastro-senha-conf">Confirmar Senha</label>
+                    <input type="password" id="cadastro-senha-conf" placeholder="Confirme a senha" />
+                </div>
+
+                <button class="btn-login" onclick="fazerCadastro()">Criar Conta</button>
+                <div class="loading" id="loading-cadastro">Criando conta...</div>
+
+                <div class="toggle-form">
+                    Já tem conta? <a onclick="trocarFormulario('login')">Fazer login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dados.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>
